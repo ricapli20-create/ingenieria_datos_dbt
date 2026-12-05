@@ -1,0 +1,26 @@
+[0m21:03:01  Running with dbt=1.12.8
+[0m21:03:01  Registered adapter: duckdb=1.11.1
+[0m21:03:02  Found 7 models, 3 sources, 514 macros
+[0m21:03:02  
+[0m21:03:02  Concurrency: 1 threads (target='dev')
+[0m21:03:02  
+[0m21:03:08  1 of 7 START sql view model main_staging.stg_github__branches .................. [RUN]
+[0m21:03:10  1 of 7 OK created sql view model main_staging.stg_github__branches ............. [[32mOK[0m in 1.47s]
+[0m21:03:10  2 of 7 START sql view model main_staging.stg_github__commits ................... [RUN]
+[0m21:03:11  2 of 7 OK created sql view model main_staging.stg_github__commits .............. [[32mOK[0m in 1.39s]
+[0m21:03:11  3 of 7 START sql view model main_staging.stg_pokeapi__pokemon .................. [RUN]
+[0m21:03:13  3 of 7 OK created sql view model main_staging.stg_pokeapi__pokemon ............. [[32mOK[0m in 1.57s]
+[0m21:03:13  4 of 7 START sql view model main_intermediate.int_commits_enriched ............. [RUN]
+[0m21:03:14  4 of 7 OK created sql view model main_intermediate.int_commits_enriched ........ [[32mOK[0m in 1.42s]
+[0m21:03:14  5 of 7 START sql view model main_intermediate.int_pokemon_enriched ............. [RUN]
+[0m21:03:16  5 of 7 OK created sql view model main_intermediate.int_pokemon_enriched ........ [[32mOK[0m in 1.38s]
+[0m21:03:16  6 of 7 START sql table model main_marts.obt_commits ............................ [RUN]
+[0m21:03:17  6 of 7 OK created sql table model main_marts.obt_commits ....................... [[32mOK[0m in 1.56s]
+[0m21:03:17  7 of 7 START sql table model main_marts.obt_pokemon ............................ [RUN]
+[0m21:03:19  7 of 7 OK created sql table model main_marts.obt_pokemon ....................... [[32mOK[0m in 1.43s]
+[0m21:03:19  
+[0m21:03:19  Finished running 2 table models, 5 view models in 0 hours 0 minutes and 17.02 seconds (17.02s).
+[0m21:03:19  
+[0m21:03:19  [32mCompleted successfully[0m
+[0m21:03:19  
+[0m21:03:19  Done. PASS=7 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=7

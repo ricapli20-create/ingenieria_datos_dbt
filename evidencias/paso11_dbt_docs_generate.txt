@@ -1,0 +1,8 @@
+[0m21:05:28  Running with dbt=1.12.8
+[0m21:05:28  Registered adapter: duckdb=1.11.1
+[0m21:05:28  Found 7 models, 3 sources, 514 macros
+[0m21:05:28  
+[0m21:05:28  Concurrency: 1 threads (target='dev')
+[0m21:05:28  
+[0m21:05:35  Building catalog
+[0m21:05:35  Catalog written to /home/richard/ingenieria_datos_dbt/target/catalog.json

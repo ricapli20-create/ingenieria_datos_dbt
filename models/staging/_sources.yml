@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: github
+    description: "Datos de la API de GitHub (repositorio octocat/Hello-World) cargados por Airbyte en MotherDuck."
+    database: airbyte_curso
+    schema: main
+    tables:
+      - name: commits
+        description: "Commits del repositorio octocat/Hello-World."
+      - name: branches
+        description: "Ramas del repositorio octocat/Hello-World."
+
+  - name: pokeapi
+    description: "Datos de PokéAPI (Pokémon Ditto) cargados por Airbyte en MotherDuck."
+    database: airbyte_curso
+    schema: main
+    tables:
+      - name: pokemon
+        description: "Registro del Pokémon Ditto obtenido de PokéAPI."

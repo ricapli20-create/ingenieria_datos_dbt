@@ -1,0 +1,27 @@
+# Artefactos de dbt (se regeneran con dbt run / dbt docs generate)
+target/
+dbt_packages/
+logs/
+
+# Entornos de Python
+dbt_env/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Credenciales y variables de entorno: NUNCA versionar
+.env
+*.env
+profiles.yml
+.motherduck_token
+
+# Bases de datos locales
+*.duckdb
+*.duckdb.wal
+
+# Respaldos y archivos de Windows
+*.bak
+*Zone.Identifier
+Thumbs.db
+desktop.ini

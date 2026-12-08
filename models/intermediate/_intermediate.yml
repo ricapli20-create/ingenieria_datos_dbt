@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: int_commits_enriched
+    description: >
+      Vista intermedia que extrae atributos del JSON
+      de commits y los relaciona con las ramas mediante
+      el nombre del repositorio y de la rama.
+    columns:
+      - name: commit_sha
+        description: Identificador SHA del commit.
+      - name: repository_name
+        description: Nombre del repositorio.
+      - name: branch_name
+        description: Rama asociada al commit extraído.
+      - name: commit_url
+        description: Enlace al commit en GitHub.
+      - name: commit_message
+        description: Mensaje completo del commit.
+      - name: author_name
+        description: Nombre del autor del commit.
+      - name: author_email
+        description: Correo electrónico registrado por el autor.
+      - name: committer_name
+        description: Nombre de quien registró el commit.
+      - name: authored_at_utc
+        description: Fecha y hora de autoría en UTC.
+      - name: committed_at_utc
+        description: Fecha y hora de registro del commit en UTC.
+      - name: author_login
+        description: Usuario GitHub del autor. Puede ser nulo.
+      - name: parent_count
+        description: Cantidad de commits padre.
+      - name: loaded_at
+        description: Fecha y hora de extracción por Airbyte.
+      - name: is_merge_commit
+        description: Indica si el commit tiene más de un padre.
+      - name: is_branch_protected
+        description: Indica si la rama asociada está protegida.
+      - name: is_branch_head
+        description: Indica si el SHA coincide con la cabecera de la rama.
+
+  - name: int_pokemon_enriched
+    description: >
+      Vista intermedia que procesa las estructuras JSON
+      de tipos, habilidades y estadísticas base de Pokémon.
+    columns:
+      - name: pokemon_id
+        description: Identificador del Pokémon.
+      - name: pokemon_name
+        description: Nombre del Pokémon.
+      - name: height_m
+        description: Altura expresada en metros.
+      - name: weight_kg
+        description: Peso expresado en kilogramos.
+      - name: base_experience
+        description: Experiencia base del Pokémon.
+      - name: pokedex_order
+        description: Orden del Pokémon en la Pokédex.
+      - name: is_default
+        description: Indica si es la forma predeterminada.
+      - name: type_primary
+        description: Tipo principal del Pokémon.
+      - name: type_secondary
+        description: Tipo secundario. Puede ser nulo.
+      - name: ability_count
+        description: Cantidad de habilidades registradas.
+      - name: stat_hp
+        description: Estadística base de puntos de salud.
+      - name: stat_attack
+        description: Estadística base de ataque.
+      - name: stat_defense
+        description: Estadística base de defensa.
+      - name: stat_speed
+        description: Estadística base de velocidad.
+      - name: stat_total
+        description: Suma de las seis estadísticas base.
+      - name: loaded_at
+        description: Fecha y hora de extracción por Airbyte.

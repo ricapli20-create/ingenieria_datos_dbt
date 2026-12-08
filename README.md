@@ -93,3 +93,46 @@ dbt docs serve --port 8001   # sirve la documentación y el DAG
 ## Versiones
 
 dbt-core 1.12.8, dbt-duckdb 1.11.1 y DuckDB 2.0.1 (ver `requirements.txt`).
+
+## Tarea 6 - Calidad y testing de datos
+
+Fecha: 08/12/2026
+
+### Resultados
+
+- 7 modelos dbt documentados.
+- 100 de 100 columnas documentadas.
+- 8 tests genericos.
+- 5 tests de dbt-expectations.
+- 2 tests singulares personalizados.
+- 15 pruebas de calidad aprobadas.
+- dbt build: PASS=22, WARN=0, ERROR=0, SKIP=0.
+- Tiempo de ejecucion de dbt build: 23.71 segundos.
+
+### Dependencias
+
+- dbt-expectations 0.10.10
+- dbt-date 0.21.0
+
+### Ejecucion
+
+    dbt deps
+    dbt build
+    dbt docs generate
+    dbt docs serve --port 8001
+
+### Evidencias
+
+- [Ejecucion completa](evidencias/t6_paso08_dbt_build.png)
+- [DAG actualizado](evidencias/t6_paso09_dag.png)
+- [Documentacion](evidencias/t6_paso09_documentacion.png)
+- [Tests genericos](evidencias/t6_paso05_tests_genericos.png)
+- [Tests dbt-expectations](evidencias/t6_paso06_expectations.png)
+- [Tests singulares](evidencias/t6_paso07_tests_singulares.png)
+
+### Limitaciones
+
+La extraccion de commits disponible corresponde a la rama
+master. Las pruebas aprobadas no garantizan la cobertura
+completa de todas las ramas del repositorio.
+

@@ -1,0 +1,142 @@
+version: 2
+models:
+- name: obt_commits
+  description: 'Tabla analítica One Big Table para el análisis de commits, autores,
+    ramas y atributos temporales del repositorio GitHub.
+
+    '
+  columns:
+  - name: commit_sha
+    description: Identificador SHA completo del commit.
+  - name: commit_short_sha
+    description: Primeros siete caracteres del SHA.
+  - name: repository_name
+    description: Nombre del repositorio.
+  - name: branch_name
+    description: Rama asociada al commit extraído.
+  - name: is_branch_protected
+    description: Indica si la rama está protegida.
+  - name: is_branch_head
+    description: Indica si el commit coincide con la cabecera de su rama.
+  - name: author_name
+    description: Nombre del autor.
+  - name: author_email
+    description: Correo electrónico registrado por el autor.
+  - name: author_login
+    description: Usuario GitHub del autor. Puede ser nulo.
+  - name: committer_name
+    description: Nombre de quien registró el commit.
+  - name: authored_at_utc
+    description: Fecha y hora de autoría en UTC.
+  - name: committed_at_utc
+    description: Fecha y hora de registro del commit en UTC.
+  - name: authored_date
+    description: Fecha de autoría sin componente horario.
+  - name: authored_year
+    description: Año de autoría del commit.
+  - name: authored_month
+    description: Mes de autoría del commit.
+    data_tests:
+    - dbt_expectations.expect_column_values_to_be_between:
+        arguments:
+          min_value: 1
+          max_value: 12
+  - name: authored_weekday
+    description: Nombre del día de la semana de autoría.
+  - name: commit_title
+    description: Primera línea del mensaje del commit.
+  - name: commit_message_length
+    description: Longitud del mensaje completo del commit.
+  - name: parent_count
+    description: Cantidad de commits padre.
+    data_tests:
+    - dbt_expectations.expect_column_values_to_be_between:
+        arguments:
+          min_value: 0
+  - name: is_merge_commit
+    description: Indica si el commit tiene más de un padre.
+  - name: commit_type
+    description: 'Clasificación según la cantidad de padres. initial para cero, regular
+      para uno y merge para más de uno.
+
+      '
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - initial
+          - regular
+          - merge
+  - name: commit_url
+    description: Enlace al commit en GitHub.
+  - name: loaded_at
+    description: Fecha y hora de extracción por Airbyte.
+- name: obt_pokemon
+  description: 'Tabla analítica One Big Table para estudiar características físicas,
+    tipos, habilidades y estadísticas base de Pokémon.
+
+    '
+  columns:
+  - name: pokemon_id
+    description: Identificador del Pokémon.
+    data_tests:
+    - unique
+    - relationships:
+        arguments:
+          to: ref('stg_pokeapi__pokemon')
+          field: pokemon_id
+  - name: pokemon_name
+    description: Nombre del Pokémon.
+  - name: type_primary
+    description: Tipo principal.
+  - name: type_secondary
+    description: Tipo secundario. Puede ser nulo.
+  - name: is_dual_type
+    description: Indica si posee un tipo secundario.
+  - name: height_m
+    description: Altura expresada en metros.
+    data_tests:
+    - dbt_expectations.expect_column_values_to_be_between:
+        arguments:
+          min_value: 0
+          strictly: true
+  - name: weight_kg
+    description: Peso expresado en kilogramos.
+    data_tests:
+    - dbt_expectations.expect_column_values_to_be_between:
+        arguments:
+          min_value: 0
+          strictly: true
+  - name: base_experience
+    description: Experiencia base del Pokémon.
+  - name: power_tier
+    description: 'Clasificación analítica definida para el ejercicio. Legendary desde
+      200 puntos de experiencia base, Strong desde 100 y Normal para valores inferiores.
+      No representa una clasificación oficial de Pokémon.
+
+      '
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - Legendary
+          - Strong
+          - Normal
+  - name: ability_count
+    description: Cantidad de habilidades registradas.
+  - name: stat_hp
+    description: Estadística base de puntos de salud.
+  - name: stat_attack
+    description: Estadística base de ataque.
+  - name: stat_defense
+    description: Estadística base de defensa.
+  - name: stat_speed
+    description: Estadística base de velocidad.
+  - name: stat_total
+    description: Suma de las seis estadísticas base.
+  - name: pokedex_order
+    description: Orden del Pokémon en la Pokédex.
+  - name: is_default
+    description: Indica si es la forma predeterminada.
+  - name: loaded_at
+    description: Fecha y hora de extracción por Airbyte.

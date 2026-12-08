@@ -1,0 +1,83 @@
+version: 2
+models:
+- name: stg_github__commits
+  description: 'Vista de staging que estandariza los commits de GitHub extraídos mediante
+    Airbyte.
+
+    '
+  columns:
+  - name: commit_sha
+    description: Identificador SHA del commit.
+    data_tests:
+    - not_null
+    - dbt_expectations.expect_column_value_lengths_to_equal:
+        arguments:
+          value: 40
+  - name: commit_node_id
+    description: Identificador del nodo en GitHub.
+  - name: repository_name
+    description: Nombre del repositorio.
+  - name: branch_name
+    description: Rama asociada al registro extraído.
+  - name: commit_created_at
+    description: Fecha del commit registrada en la fuente.
+  - name: commit_url
+    description: Enlace al commit en GitHub.
+  - name: commit_info
+    description: Información del commit en formato JSON.
+  - name: author_user
+    description: Datos del usuario autor en formato JSON.
+  - name: committer_user
+    description: Datos del usuario committer en JSON.
+  - name: parent_commits
+    description: Lista de commits padre en formato JSON.
+  - name: loaded_at
+    description: Fecha y hora de extracción por Airbyte.
+- name: stg_github__branches
+  description: 'Vista de staging que estandariza las ramas del repositorio de GitHub.
+
+    '
+  columns:
+  - name: branch_name
+    description: Nombre de la rama.
+    data_tests:
+    - not_null
+  - name: repository_name
+    description: Nombre del repositorio.
+  - name: is_protected
+    description: Indica si la rama está protegida.
+  - name: head_commit
+    description: Commit de cabecera de la rama en JSON.
+  - name: loaded_at
+    description: Fecha y hora de extracción por Airbyte.
+- name: stg_pokeapi__pokemon
+  description: 'Vista de staging que estandariza los datos de Pokémon extraídos mediante
+    Airbyte.
+
+    '
+  columns:
+  - name: pokemon_id
+    description: Identificador del Pokémon.
+    data_tests:
+    - unique
+    - not_null
+  - name: pokemon_name
+    description: Nombre del Pokémon.
+  - name: height_m
+    description: Altura convertida a metros.
+  - name: weight_kg
+    description: Peso convertido a kilogramos.
+  - name: base_experience
+    description: Experiencia base del Pokémon.
+  - name: pokedex_order
+    description: Orden del Pokémon en la Pokédex.
+  - name: is_default
+    description: Indica si corresponde a la forma predeterminada.
+  - name: types
+    description: Tipos del Pokémon en formato JSON.
+  - name: stats
+    description: Estadísticas base en formato JSON.
+  - name: abilities
+    description: Habilidades en formato JSON.
+  - name: loaded_at
+    description: Fecha y hora de extracción por Airbyte.
